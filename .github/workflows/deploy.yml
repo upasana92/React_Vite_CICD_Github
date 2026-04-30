@@ -1,0 +1,36 @@
+name: Deploy Todo List Project to github
+on:
+    push:
+        branches:
+          - main
+
+jobs:
+  build-deploy:
+    runs-on: mac latest
+
+    steps:
+        # checkout the repository
+        - name: checkout code
+          uses: actions/checkout@v3
+
+          # setup node js 
+        - name: setup node.js
+          uses: actions/setup-node@v3
+          with:
+              node-version: 18
+
+          # Install dependencies
+        - name: Install dependencies
+          run: npm install
+
+           # Build the project 
+        - name: Build Project
+          run: npm run build
+
+            # Deploy to github pages
+        - name: Deploy to GitHub Pages
+          uses: peaceiris/actions-gh-pages@v3
+          with:
+            github_token: ${{ secrets.GITHUB_TOKEN }}
+            publish_dir: dist
+
