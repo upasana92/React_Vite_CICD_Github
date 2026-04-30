@@ -1,6 +1,7 @@
 name: Deploy Todo List Project to github
 on:
-    push:
+  workflow_dispatch:
+  push:
         branches:
           - main
 
