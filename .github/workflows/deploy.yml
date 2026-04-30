@@ -6,7 +6,7 @@ on:
 
 jobs:
   build-deploy:
-    runs-on: mac latest
+    runs-on: ubuntu-latest
 
     steps:
         # checkout the repository
